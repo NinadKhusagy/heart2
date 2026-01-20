@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 50px;
+    }
+    #yesBtn, #noBtn {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 20px;
+      cursor: pointer;
+    }
+    #meme {
+      margin-top: 30px;
+      max-width: 300px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Do you love me?</h1>
+  <button id="yesBtn">Yes ❤️</button>
+  <button id="noBtn">No 😅</button>
+  <div>
+    <img id="meme" src="" alt="Laughing meme">
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const memeImg = document.getElementById('meme');
+
+    let yesSize = 20; // starting font size
+
+    const memes = [
+      "https://i.imgflip.com/4/30b1gx.jpg", // laughing meme examples
+      "https://i.imgflip.com/4/1bij.jpg",
+      "https://i.imgflip.com/4/2fm6x.jpg"
+    ];
+
+    noBtn.addEventListener('click', () => {
+      // Increase Yes button size
+      yesSize += 20;
+      yesBtn.style.fontSize = yesSize + "px";
+      yesBtn.style.padding = (yesSize/2) + "px " + yesSize + "px";
+
+      // Show random meme
+      const randomMeme = memes[Math.floor(Math.random() * memes.length)];
+      memeImg.src = randomMeme;
+      memeImg.style.display = "block";
+
+      // If Yes button gets too big, make it full screen
+      if (yesSize >= 200) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100%";
+        yesBtn.style.height = "100%";
+        yesBtn.style.fontSize = "100px";
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      alert("Yay! I love you too ❤️");
+    });
+  </script>
+</body>
+</html>
